@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WYL - 个人网站</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - 几何无衬线字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@400;700;900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#"><img src="logo.svg" alt="Logo" class="logo-img"></a>
+        </div>
+        
+        <!-- 桌面端导航链接 -->
+        <div class="nav-links desktop-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+        </div>
+        
+        <!-- 汉堡菜单按钮 -->
+        <button class="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </nav>
+    
+    <!-- 侧面半透明菜单 -->
+    <div class="mobile-menu-overlay">
+        <nav class="mobile-menu">
+            <ul class="mobile-menu-list">
+                <li><a href="index.html" class="mobile-menu-link">Home</a></li>
+                <li><a href="about.html" class="mobile-menu-link">About</a></li>
+                <li><a href="projects.html" class="mobile-menu-link">Projects</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="neon-text">
+            <span class="letter letter-1">Y</span>
+            <span class="letter letter-2">A</span>
+            <span class="letter letter-3">O</span>
+            <span class="letter letter-4">L</span>
+            <span class="letter letter-5">I</span>
+            <span class="letter letter-6">A</span>
+            <span class="letter letter-7">N</span>
+            <span class="letter letter-8">G</span>
+        </div>
+    </main>
+
+
+
+    <!-- JavaScript 文件 -->
+    <script src="script.js"></script>
+    
+    <!-- 临时调试脚本 -->
+    <script>
+    console.log('页面加载完成，开始调试汉堡菜单');
+    
+    window.addEventListener('load', function() {
+        console.log('Window load 事件触发');
+        
+        const btn = document.querySelector('.hamburger-btn');
+        const overlay = document.querySelector('.mobile-menu-overlay');
+        
+        console.log('汉堡按钮:', btn);
+        console.log('覆盖层:', overlay);
+        
+        if (btn) {
+            console.log('为汉堡按钮添加测试事件监听器');
+            btn.addEventListener('click', function(e) {
+                console.log('测试脚本：汉堡按钮被点击！');
+                console.log('当前类名:', btn.className);
+                
+                // 切换active类
+                btn.classList.toggle('active');
+                if (overlay) {
+                    overlay.classList.toggle('active');
+                }
+                
+                console.log('切换后类名:', btn.className);
+            });
+            
+            // 测试悬停效果
+            btn.addEventListener('mouseenter', function() {
+                console.log('鼠标进入汉堡按钮');
+            });
+        } else {
+            console.error('找不到汉堡按钮！');
+        }
+    });
+    </script>
+    
+    <!-- 简洁光标样式 -->
+    <style>
+        * { cursor: none !important; }
+        #dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 14px;
+            height: 14px;
+            margin: -7px 0 0 -7px;
+            border-radius: 50%;
+            background: #fff;
+            mix-blend-mode: difference;
+            pointer-events: none;
+            transition: transform .15s ease;
+            z-index: 10000;
+        }
+    </style>
+    <div id="dot"></div>
+    <script>
+        const d = document.getElementById('dot');
+        addEventListener('mousemove', e => {
+            d.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+        });
+    </script>
+</body>
+</html>

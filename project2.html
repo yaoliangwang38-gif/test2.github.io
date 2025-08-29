@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 2 - Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="project-gallery-page">
+    <!-- 简化导航栏 -->
+    <nav class="gallery-navbar">
+        <div class="logo">
+            <a href="index.html"><img src="logo.svg" alt="Logo" class="logo-img"></a>
+        </div>
+        
+        <!-- 桌面端导航链接 -->
+        <div class="nav-links desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html" class="active">Projects</a>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="gallery-main">
+        <!-- 返回按钮 -->
+        <div class="gallery-back-button">
+            <a href="projects.html" class="gallery-back-link">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+        
+        <!-- 图片画廊 -->
+        <div class="image-gallery">
+            <div class="gallery-image">
+                <img src="project2-detail-1.jpg" alt="Project 2 Detail 1" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-2.jpg" alt="Project 2 Detail 2" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-3.jpg" alt="Project 2 Detail 3" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-4.jpg" alt="Project 2 Detail 4" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-5.jpg" alt="Project 2 Detail 5" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-6.jpg" alt="Project 2 Detail 6" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-7.jpg" alt="Project 2 Detail 7" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-8.jpg" alt="Project 2 Detail 8" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-9.jpg" alt="Project 2 Detail 9" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-10.jpg" alt="Project 2 Detail 10" class="gallery-img">
+            </div>
+            
+            <div class="gallery-image">
+                <img src="project2-detail-11.jpg" alt="Project 2 Detail 11" class="gallery-img">
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript 文件 -->
+    <script src="script.js"></script>
+    
+    <!-- 简洁光标样式 -->
+    <style>
+        * { cursor: none !important; }
+        #dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 14px;
+            height: 14px;
+            margin: -7px 0 0 -7px;
+            border-radius: 50%;
+            background: #fff;
+            mix-blend-mode: difference;
+            pointer-events: none;
+            transition: transform .15s ease;
+            z-index: 10000;
+        }
+    </style>
+    <div id="dot"></div>
+    <script>
+        const d = document.getElementById('dot');
+        addEventListener('mousemove', e => {
+            d.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+        });
+    </script>
+</body>
+</html>

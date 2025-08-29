@@ -1,0 +1,1612 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    cursor: none !important; /* 强制隐藏默认光标，使用自定义圆形光标 */
+}
+
+/* 确保body也隐藏默认光标 */
+body, html {
+    cursor: none !important;
+}
+
+/* 隐藏所有滚动条 */
+* {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+*::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+/* 确保body和html也隐藏滚动条 */
+html, body {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+/* 自定义圆形光标 */
+.custom-cursor {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(215, 66, 245, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transition: all 0.15s ease;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(215, 66, 245, 0.3);
+}
+
+.custom-cursor::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: rgba(215, 66, 245, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 悬停时光标变大 */
+.custom-cursor.hover {
+    transform: translate(-50%, -50%) scale(1.4);
+    background: rgba(215, 66, 245, 0.2);
+    border-color: rgba(215, 66, 245, 1);
+    box-shadow: 0 0 15px rgba(215, 66, 245, 0.5);
+}
+
+/* 点击时光标缩小 */
+.custom-cursor.click {
+    transform: translate(-50%, -50%) scale(0.7);
+    background: rgba(215, 66, 245, 0.8);
+    border-color: rgba(215, 66, 245, 1);
+    box-shadow: 0 0 20px rgba(215, 66, 245, 0.7);
+}
+
+/* 为所有可交互元素隐藏默认光标 */
+a, button, input, textarea, select, 
+.hamburger-btn, .project-card, .gallery-back-link,
+.mobile-menu-link, .nav-links a, .logo a,
+[onclick], [role="button"], .clickable {
+    cursor: none !important;
+}
+
+/* 为文本输入区域也隐藏默认光标 */
+input[type="text"], input[type="email"], input[type="password"], 
+textarea, [contenteditable] {
+    cursor: none !important;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 首页和其他页面保持overflow: hidden */
+body:not(.projects-page) {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Projects页面允许滚动 */
+body.projects-page {
+    overflow-y: auto;
+}
+
+/* 项目画廊页面允许滚动 */
+body.project-gallery-page {
+    overflow-y: auto;
+}
+
+/* 导航栏样式 */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100; /* 确保导航栏在菜单之上 */
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #d742f5; /* 紫色高亮 */
+}
+
+/* 汉堡菜单按钮样式 */
+.hamburger-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 2.2rem; /* 更小的宽度 */
+    height: 1.8rem; /* 更小的高度 */
+    background: none;
+    border: none;
+    cursor: none;
+    padding: 0.3rem; /* 减少内边距 */
+    z-index: 1002; /* 提高z-index确保始终在最上层 */
+    transition: transform 0.3s ease;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* 确保汉堡按钮在菜单打开时依然可见和可点击 */
+.hamburger-btn.active {
+    z-index: 1002; /* 保持最高层级 */
+}
+
+/* 确保在较大屏幕上也能测试汉堡菜单 - 现在在所有屏幕尺寸下都显示汉堡菜单 */
+.desktop-nav {
+    display: none;
+}
+
+
+
+/* 如果您想要在大屏幕上恢复桌面导航，可以取消注释下面的代码 */
+/*
+@media (min-width: 1400px) {
+    .desktop-nav {
+        display: flex;
+    }
+    
+    .hamburger-btn {
+        display: none;
+    }
+}
+*/
+
+.hamburger-line {
+    display: block;
+    width: 1.6rem; /* 更小的宽度 */
+    height: 0.15rem; /* 更细的线条 */
+    background-color: #fff;
+    border-radius: 0.075rem; /* 更小的圆角 */
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-origin: center;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.3); /* 更柔和的发光 */
+    margin: 0;
+}
+
+/* 汉堡菜单激活状态 - X形状 */
+.hamburger-btn.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(0.25rem, 0.25rem); /* 调整更小的位移 */
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* 更柔和的发光 */
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.hamburger-btn.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(0.25rem, -0.25rem); /* 调整更小的位移 */
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* 更柔和的发光 */
+}
+
+/* 悬停效果增强 */
+.hamburger-btn:hover .hamburger-line {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5); /* 更柔和的悬停发光 */
+    transform: scaleY(1.1); /* 更轻微的缩放效果 */
+}
+
+.hamburger-btn.active:hover .hamburger-line:nth-child(1),
+.hamburger-btn.active:hover .hamburger-line:nth-child(3) {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.7); /* 适中的发光强度 */
+}
+
+/* 全屏背景遮罩 */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3); /* 半透明背景遮罩 */
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* 侧边菜单面板 */
+.mobile-menu-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 350px; /* 固定宽度的侧边栏 */
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9); /* 更深的半透明背景 */
+    backdrop-filter: blur(15px);
+    transform: translateX(100%); /* 从右侧滑入 */
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100vh;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 2rem 1.5rem;
+    padding-top: 5rem; /* 为导航栏留出空间 */
+    box-sizing: border-box;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu-overlay.active::before {
+    transform: translateX(0);
+}
+
+.mobile-menu-overlay.active .mobile-menu {
+    transform: translateX(0);
+}
+
+/* 响应式调整 */
+@media (max-width: 480px) {
+    .mobile-menu-overlay::before,
+    .mobile-menu {
+        width: 280px; /* 小屏幕上稍窄一些 */
+    }
+}
+
+
+
+.mobile-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+    width: 100%;
+}
+
+.mobile-menu-list li {
+    margin: 1.5rem 0;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: all 0.3s ease-out;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+.mobile-menu-list li:last-child {
+    border-bottom: none;
+}
+
+/* 菜单激活时的动画延迟 */
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(1) {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.1s;
+}
+
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(2) {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.2s;
+}
+
+.mobile-menu-overlay.active .mobile-menu-list li:nth-child(3) {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.3s;
+}
+
+.mobile-menu-link {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 500;
+    font-family: 'Arial', sans-serif;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.5rem 0;
+    width: 100%;
+}
+
+.mobile-menu-link:hover {
+    color: #d742f5;
+    transform: translateX(10px);
+    text-shadow: 0 0 10px rgba(215, 66, 245, 0.5);
+}
+
+.mobile-menu-link:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #d742f5;
+    transition: width 0.3s ease;
+}
+
+.mobile-menu-link:hover:before {
+    width: 30px;
+}
+
+/* 响应式设计 - 移动端样式调整 */
+@media (max-width: 480px) {
+    .mobile-menu-link {
+        font-size: 1.2rem;
+    }
+    
+    .mobile-menu-list li {
+        margin: 1rem 0;
+    }
+}
+
+/* 主要内容区域 */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    padding-top: 80px;
+    position: relative;
+}
+
+/* 几何无衬线霓虹灯文字效果 */
+.neon-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    flex-wrap: nowrap;
+    max-width: 1000px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.letter {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    margin: 0 0.3rem;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    cursor: none;
+    position: relative;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, 
+        #9CAF88 0%, 
+        #B5BEC9 11.11%, 
+        #B8A5B8 22.22%, 
+        #C7A9A0 33.33%, 
+        #D4C4A8 44.44%, 
+        #D6C7B5 55.55%, 
+        #D4D4C7 66.66%, 
+        #B8C5B8 77.77%, 
+        #A8B5A8 88.88%, 
+        #9BA6A9 100%);
+    background-size: 800% 800%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 8s ease-in-out infinite;
+    transform: rotateX(10deg) rotateY(-5deg);
+    filter: drop-shadow(0 0 3px rgba(156, 175, 136, 0.4));
+}
+
+/* 每个字母的渐变位置 */
+.letter-1 { animation-delay: 0s; }
+.letter-2 { animation-delay: 0.1s; }
+.letter-3 { animation-delay: 0.2s; }
+.letter-4 { animation-delay: 0.3s; }
+.letter-5 { animation-delay: 0.4s; }
+.letter-6 { animation-delay: 0.5s; }
+.letter-7 { animation-delay: 0.6s; }
+.letter-8 { animation-delay: 0.7s; }
+
+/* 悬停效果 */
+.letter:hover {
+    transform: scale(1.3) rotateX(0deg) rotateY(0deg) translateY(-10px);
+    opacity: 0.7;
+    filter: drop-shadow(0 0 8px rgba(181, 190, 201, 0.6)) 
+            drop-shadow(0 0 15px rgba(184, 165, 184, 0.4));
+    animation: hover-glow 0.3s ease-in-out infinite alternate;
+    z-index: 10;
+}
+
+/* 渐变动画 */
+@keyframes gradient-shift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* 悬停发光动画 */
+@keyframes hover-glow {
+    0% {
+        filter: drop-shadow(0 0 8px rgba(181, 190, 201, 0.6)) 
+                drop-shadow(0 0 15px rgba(184, 165, 184, 0.4));
+    }
+    100% {
+        filter: drop-shadow(0 0 12px rgba(181, 190, 201, 0.8)) 
+                drop-shadow(0 0 20px rgba(184, 165, 184, 0.6));
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .letter {
+        font-size: 5rem;
+        margin: 0 0.2rem;
+        letter-spacing: 0.05em;
+    }
+    
+    .letter:hover {
+        transform: scale(1.2) rotateX(0deg) rotateY(0deg) translateY(-8px);
+    }
+}
+
+@media (max-width: 480px) {
+    .letter {
+        font-size: 3.5rem;
+        margin: 0 0.15rem;
+        letter-spacing: 0.03em;
+    }
+    
+    .letter:hover {
+        transform: scale(1.15) rotateX(0deg) rotateY(0deg) translateY(-5px);
+    }
+    
+    .neon-text {
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+}
+
+.animation-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.intro-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.intro-text h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.highlight {
+    color: #d742f5; /* 紫色高亮 */
+    font-weight: 900;
+}
+
+
+
+/* About页面样式 */
+.about-container, .projects-container {
+    max-width: 800px;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: left;
+    overflow-y: auto;
+}
+
+.about-container h1, .projects-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* 纯黑页面样式 */
+.black-container {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+/* 简历样式 */
+.resume-container {
+    max-width: 900px;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    overflow-y: auto;
+    background: linear-gradient(135deg, rgba(30, 30, 50, 0.9) 0%, rgba(10, 10, 30, 0.95) 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 个人信息头部 */
+.resume-header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid rgba(215, 66, 245, 0.3);
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.profile-image {
+    flex-shrink: 0;
+}
+
+.profile-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid #d742f5;
+    object-fit: cover;
+    box-shadow: 0 5px 15px rgba(215, 66, 245, 0.3);
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.chinese-name {
+    font-size: 1.8rem;
+    color: #d742f5;
+    margin: 0.5rem 0 1rem 0;
+    font-weight: 600;
+}
+
+.basic-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.basic-info span {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+.basic-info i {
+    color: #d742f5;
+    margin-right: 0.5rem;
+    width: 16px;
+}
+
+.career-info {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+    background: rgba(215, 66, 245, 0.1);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border-left: 4px solid #d742f5;
+}
+
+/* 简历章节 */
+.resume-section {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: #d742f5;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #d742f5;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: #fff;
+}
+
+.section-content {
+    padding-left: 1rem;
+}
+
+/* 教育经历样式 */
+.education-item {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid #d742f5;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.item-header h4 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.date {
+    color: #d742f5;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.major {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+.item-detail {
+    color: #ccc;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 工作经历样式 */
+.work-item {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid #d742f5;
+}
+
+.work-item .item-header {
+    margin-bottom: 1rem;
+}
+
+.position {
+    color: #d742f5;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.work-content h5 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin: 1rem 0 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 0.3rem;
+}
+
+.work-list {
+    margin: 0.5rem 0 1.5rem 1rem;
+    padding: 0;
+}
+
+.work-list li {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.work-list li::before {
+    content: '▸';
+    color: #d742f5;
+    font-weight: bold;
+    position: absolute;
+    left: -1rem;
+}
+
+.achievement {
+    color: #ccc;
+    line-height: 1.6;
+    margin: 0;
+    background: rgba(215, 66, 245, 0.1);
+    padding: 1rem;
+    border-radius: 6px;
+}
+
+/* 自我评价样式 */
+.evaluation-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.evaluation-list li {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    position: relative;
+    padding-left: 2rem;
+}
+
+.evaluation-list li::before {
+    content: '★';
+    color: #d742f5;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0.8rem;
+    top: 1rem;
+}
+
+/* Projects页面样式 - 新的网格布局 */
+.projects-main {
+    background-color: #000;
+    padding: 80px 0 0 0;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+.projects-grid-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 1rem 0;
+}
+
+.project-card {
+    background-color: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: none;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card-image {
+    width: 100%;
+    /* A3纸比例 (297:420 = 1:1.414) */
+    aspect-ratio: 1 / 1.414;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .card-img {
+    transform: scale(1.05);
+}
+
+.project-card-content {
+    padding: 1.5rem 1rem;
+    background-color: #000;
+}
+
+.project-title {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.3;
+}
+
+.project-category {
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* 画廊页面简化导航栏 */
+.gallery-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* 项目画廊页面样式 */
+.gallery-main {
+    background-color: #000;
+    min-height: 100vh;
+    padding: 70px 0 0 0;
+    position: relative;
+}
+
+.gallery-back-button {
+    position: fixed;
+    top: 80px;
+    left: 4rem;
+    z-index: 1000;
+}
+
+.gallery-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.gallery-back-link:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateX(-3px);
+}
+
+.image-gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.gallery-img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    /* 保持原图质量，不压缩 */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+/* 画廊页面响应式设计 */
+@media (max-width: 768px) {
+    .gallery-navbar {
+        padding: 0.8rem 1rem;
+    }
+    
+    .gallery-back-button {
+        top: 75px;
+        left: 2.5rem;
+    }
+    
+    .gallery-back-link {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+    
+    .image-gallery {
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-navbar {
+        padding: 0.6rem 0.8rem;
+    }
+    
+    .gallery-back-button {
+        top: 70px;
+        left: 2rem;
+    }
+    
+    .gallery-back-link {
+        width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+    }
+    
+    .image-gallery {
+        padding: 0.5rem;
+        gap: 1rem;
+    }
+}
+
+/* 横向项目展示样式 */
+.projects-horizontal {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    justify-content: center;
+    flex-wrap: nowrap; /* 强制不换行，保持横向排列 */
+    align-items: flex-start;
+    width: 100%;
+    overflow-x: auto; /* 如果屏幕太小，允许横向滚动 */
+}
+
+.project-item {
+    cursor: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+    overflow: hidden;
+    flex: 0 0 calc(33.333% - 1rem); /* 每个项目占据1/3宽度，减去间距 */
+    min-width: 280px; /* 最小宽度确保内容可见 */
+    max-width: 350px; /* 最大宽度限制 */
+    /* 性能优化 */
+    will-change: transform, box-shadow;
+    backface-visibility: hidden;
+    transform: translateZ(0); /* 启用硬件加速 */
+}
+
+.project-item:hover {
+    transform: translateY(-10px) translateZ(0); /* 保持硬件加速 */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 300px; /* 固定高度保持一致 */
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持图片比例，裁剪多余部分 */
+    object-position: center; /* 居中显示图片 */
+    transition: transform 0.3s ease;
+    /* 性能优化 */
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translateZ(0); /* 启用硬件加速 */
+}
+
+.project-item:hover .project-img {
+    transform: scale(1.05) translateZ(0); /* 保持硬件加速 */
+}
+
+/* 已删除未使用的占位符样式以提升性能 */
+
+.project-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    padding: 2rem;
+    transform: translateY(100%) translateZ(0); /* 硬件加速 */
+    transition: transform 0.3s ease;
+    /* 性能优化 */
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.project-item:hover .project-overlay {
+    transform: translateY(0) translateZ(0); /* 保持硬件加速 */
+}
+
+.project-overlay h3 {
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem 0;
+    color: #fff;
+    font-weight: 700;
+}
+
+.project-overlay p {
+    font-size: 1.1rem;
+    margin: 0;
+    color: #d742f5;
+    font-weight: 500;
+}
+
+/* 项目详情页面样式 */
+.project-detail-container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    overflow-y: auto;
+    height: 100%;
+}
+
+.back-button {
+    margin-bottom: 2rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #d742f5;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border: 2px solid #d742f5;
+    border-radius: 25px;
+    background: rgba(215, 66, 245, 0.1);
+}
+
+.back-link:hover {
+    background: #d742f5;
+    color: #fff;
+    transform: translateX(-5px);
+}
+
+.project-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.project-detail-image {
+    position: sticky;
+    top: 2rem;
+}
+
+.detail-img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.detail-img:hover {
+    transform: scale(1.02);
+}
+
+.project-detail-content {
+    padding: 1rem 0;
+}
+
+.project-title {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-weight: 900;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.project-subtitle {
+    font-size: 1.5rem;
+    color: #d742f5;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.project-description {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.project-description p {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.project-description h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin: 2rem 0 1rem 0;
+    border-bottom: 2px solid #d742f5;
+    padding-bottom: 0.5rem;
+}
+
+.project-description ul {
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+}
+
+.project-description li {
+    margin-bottom: 0.8rem;
+    position: relative;
+}
+
+.project-description li::marker {
+    color: #d742f5;
+}
+
+.project-description strong {
+    color: #d742f5;
+}
+
+.project-info {
+    background: rgba(215, 66, 245, 0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-left: 4px solid #d742f5;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.info-label {
+    color: #ccc;
+    font-weight: 500;
+}
+
+.info-value {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Resume页面样式 */
+.resume-section {
+    margin-bottom: 2.5rem;
+}
+
+.resume-section h2 {
+    color: #d742f5;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #d742f5;
+    padding-bottom: 0.5rem;
+}
+
+.resume-item {
+    margin-bottom: 1.5rem;
+}
+
+.resume-item h3 {
+    margin-bottom: 0.5rem;
+}
+
+.resume-item p {
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.resume-item ul {
+    margin-left: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    margin-left: 0;
+}
+
+.skills-list li {
+    background-color: rgba(215, 66, 245, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Projects页面响应式设计 */
+@media (max-width: 1200px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    .projects-grid-container {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+    
+    .intro-text h1 {
+        font-size: 2rem;
+    }
+    
+    .social-links {
+        gap: 1.5rem;
+    }
+    
+    .about-container, .projects-container {
+        padding: 1.5rem;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .projects-grid-container {
+        padding: 1rem;
+    }
+    
+    .project-title {
+        font-size: 1.1rem;
+    }
+    
+    .project-category {
+        font-size: 0.85rem;
+    }
+}
+    
+    /* 横向项目响应式 */
+    .projects-horizontal {
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .project-item {
+        max-width: 400px;
+        flex: 0 1 400px;
+    }
+    
+    .project-image {
+        height: 400px;
+    }
+    
+    .project-overlay {
+        padding: 1.5rem;
+    }
+    
+    .project-overlay h3 {
+        font-size: 1.5rem;
+    }
+    
+    .project-overlay p {
+        font-size: 1rem;
+    }
+    
+    /* 项目详情页响应式 */
+    .project-detail-container {
+        padding: 1.5rem;
+    }
+    
+    .project-detail {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .project-detail-image {
+        position: static;
+    }
+    
+    .project-title {
+        font-size: 2rem;
+    }
+    
+    .project-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    /* 简历响应式 */
+    .resume-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .profile-img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .profile-name {
+        font-size: 2.5rem;
+    }
+    
+    .chinese-name {
+        font-size: 1.5rem;
+    }
+    
+    .basic-info {
+        align-items: center;
+    }
+    
+    .item-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .section-content {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 1rem 0.5rem;
+    }
+    
+    .logo {
+        margin-bottom: 0;
+    }
+    
+    .intro-text h1 {
+        font-size: 1.5rem;
+    }
+    
+    .social-links {
+        gap: 1rem;
+    }
+    
+    .about-container h1, .projects-container h1 {
+        font-size: 2rem;
+    }
+    
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 小屏幕项目优化 */
+    .projects-horizontal {
+        gap: 1rem;
+        margin-top: 1rem;
+        flex-direction: column;
+    }
+    
+    .project-item {
+        max-width: 100%;
+        flex: 1;
+    }
+    
+    .project-image {
+        height: 300px;
+    }
+    
+    .project-overlay {
+        padding: 1rem;
+    }
+    
+    .project-overlay h3 {
+        font-size: 1.3rem;
+    }
+    
+    .project-overlay p {
+        font-size: 0.9rem;
+    }
+    
+    /* 小屏幕项目详情优化 */
+    .project-detail-container {
+        padding: 1rem;
+    }
+    
+    .project-title {
+        font-size: 1.8rem;
+    }
+    
+    .project-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .project-description p {
+        font-size: 1rem;
+    }
+    
+    .project-info {
+        padding: 1rem;
+    }
+    
+    .skills-list {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    /* 小屏幕简历优化 */
+    .resume-container {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+    
+    .profile-name {
+        font-size: 2rem;
+    }
+    
+    .chinese-name {
+        font-size: 1.3rem;
+    }
+    
+    .career-info {
+        font-size: 1rem;
+        padding: 0.6rem 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .work-item, .education-item {
+        padding: 1rem;
+    }
+    
+    .evaluation-list li {
+        padding: 0.8rem;
+        padding-left: 1.8rem;
+    }
+    
+    /* 项目页面响应式 - 确保横向排列 */
+    .projects-horizontal {
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+    
+    .project-item {
+        flex: 0 0 calc(33.333% - 0.7rem);
+        min-width: 250px;
+    }
+    
+    .project-image {
+        height: 250px;
+    }
+}
+
+/* 超小屏幕优化 (手机横屏或小平板) */
+@media (max-width: 900px) {
+    .projects-horizontal {
+        gap: 0.8rem;
+        padding: 0 0.5rem;
+        justify-content: flex-start; /* 左对齐，允许滚动 */
+    }
+    
+    .project-item {
+        flex: 0 0 280px; /* 固定宽度，不压缩 */
+        min-width: 280px;
+        max-width: 280px;
+    }
+    
+    .project-image {
+        height: 220px;
+    }
+    
+    .project-overlay {
+        padding: 1.5rem;
+    }
+    
+    .project-overlay h3 {
+        font-size: 1.4rem;
+    }
+    
+    .project-overlay p {
+        font-size: 0.9rem;
+    }
+}
+
+/* 极小屏幕 (小手机) */
+@media (max-width: 600px) {
+    .projects-horizontal {
+        gap: 0.5rem;
+        padding: 0 0.5rem;
+    }
+    
+    .project-item {
+        flex: 0 0 250px;
+        min-width: 250px;
+        max-width: 250px;
+    }
+    
+    .project-image {
+        height: 200px;
+    }
+}

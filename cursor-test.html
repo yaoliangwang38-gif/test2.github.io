@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>光标测试页面</title>
+    <style>
+        * {
+            cursor: none !important;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            cursor: none !important;
+        }
+        
+        .test-cursor {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(215, 66, 245, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            opacity: 1;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease;
+            box-shadow: 0 0 10px rgba(215, 66, 245, 0.3);
+        }
+        
+        .test-cursor::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: rgba(215, 66, 245, 0.9);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .test-content {
+            text-align: center;
+            margin-top: 100px;
+        }
+        
+        .test-button {
+            background: #333;
+            color: #fff;
+            border: 2px solid rgba(215, 66, 245, 0.8);
+            padding: 10px 20px;
+            margin: 20px;
+            cursor: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-content">
+        <h1>光标测试页面</h1>
+        <p>如果您能看到自定义的圆形光标，说明功能正常。</p>
+        <p>移动鼠标，应该能看到一个白色圆形带紫色边框的光标。</p>
+        <button class="test-button">测试按钮</button>
+        <br>
+        <a href="about.html" style="color: #d742f5;">返回About页面</a>
+    </div>
+
+    <script>
+        console.log('光标测试页面开始初始化');
+        
+        // 创建光标
+        const cursor = document.createElement('div');
+        cursor.className = 'test-cursor';
+        document.body.appendChild(cursor);
+        
+        console.log('测试光标已创建');
+        
+        // 跟踪鼠标移动
+        document.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        
+        // 悬停效果
+        const button = document.querySelector('.test-button');
+        button.addEventListener('mouseenter', function() {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            cursor.style.background = 'rgba(215, 66, 245, 0.2)';
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.background = 'rgba(255, 255, 255, 0.9)';
+        });
+        
+        console.log('光标测试页面初始化完成');
+    </script>
+</body>
+</html>
